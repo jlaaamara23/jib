@@ -601,3 +601,15 @@
 .shop-showcase .shop-section-head {
   margin-top: 0;
 }
+
+/* Phones: show the whole product on white instead of cropping supplier photos. */
+@media (max-width: 640px) {
+  .shop-grid {
+    gap: 0.5rem;
+  }
+
+  .shop-card-media img {
+    object-fit: contain;
+    background: #fff;
+  }
+}

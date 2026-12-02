@@ -648,3 +648,59 @@
 .store-header { border: 0; box-shadow: var(--shadow); }
 .subcategory-chip.active { background: var(--navy); border-color: var(--navy); color: var(--gold); }
 .category-tab.active { color: var(--navy); border-bottom-color: var(--gold); }
+
+/* ----- Phones: two products per row with tall, uncropped photos (like SHEIN) ----- */
+@media (max-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .product-card {
+    padding: 0.5rem;
+    border-radius: 12px;
+  }
+
+  .product-card-images {
+    margin: -0.5rem -0.5rem 0.5rem;
+  }
+
+  .product-card-images .product-card-image,
+  .product-card-images .product-card-image:only-child,
+  .product-card-image {
+    width: 100%;
+    max-height: none;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .product-name {
+    font-size: 0.85rem;
+    line-height: 1.3;
+    margin: 0 0 0.2rem;
+  }
+
+  .product-price {
+    font-size: 0.95rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .product-desc,
+  .product-stock {
+    display: none;
+  }
+
+  .product-card .btn {
+    min-height: 36px;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .product-card .wish-heart {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+}
