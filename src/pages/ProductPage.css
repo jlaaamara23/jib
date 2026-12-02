@@ -203,3 +203,41 @@
     padding: 0.5rem 0.75rem;
   }
 }
+
+/* Phones: one big photo at a time, swipe sideways for the next one. */
+@media (max-width: 640px) {
+  .product-page-card {
+    padding: 0 0 1rem;
+    overflow: hidden;
+  }
+
+  .product-page-images {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0;
+    margin: 0 0 1rem;
+    scrollbar-width: none;
+  }
+
+  .product-page-images::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-page-image {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 0;
+    scroll-snap-align: center;
+  }
+
+  .product-page-card > :not(.product-page-images) {
+    margin-inline: 1rem;
+  }
+}
