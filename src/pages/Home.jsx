@@ -12,6 +12,7 @@ import { productName, allProductNames } from '../utils/productName'
 import { sizedImage } from '../utils/image'
 import HeroCarousel from '../components/HeroCarousel'
 import WishHeart from '../components/WishHeart'
+import { needsCustomerSize } from '../utils/customerSize'
 
 const productImage = (p) =>
   sizedImage(p.colorVariants?.find((v) => v.imageUrls?.length > 0)?.imageUrls?.[0] || p.imageUrls?.[0] || '', 480)
@@ -160,7 +161,10 @@ export default function Home() {
               <span className="shop-card-dept">{storeDisplayName(p.store, t)}</span>
               <div className="shop-card-bottom">
                 <span className="shop-card-price">{hasPrice(p) ? `₪${Number(p.price).toFixed(2)}` : t('shop.noPrice')}</span>
-                {!isDraft && hasPrice(p) && (
+                {!isDraft && hasPrice(p) && needsCustomerSize(p.store.category, p) && (
+                  <Link to={link} className="shop-card-add" onClick={handleProductNavigate} aria-label={t('size.choose')}>+</Link>
+                )}
+                {!isDraft && hasPrice(p) && !needsCustomerSize(p.store.category, p) && (
                   <button
                     type="button"
                     className={`shop-card-add ${addedProductId === p.id ? 'is-added' : ''}`}

@@ -241,3 +241,31 @@
     margin-inline: 1rem;
   }
 }
+
+/* Size the customer types in (clothing and shoes) */
+.product-size-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.5rem 0 0.75rem;
+  font-weight: 600;
+}
+
+.product-size-input input {
+  min-height: 46px;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.product-size-input.has-error input {
+  border-color: var(--danger);
+}
+
+.product-size-input small {
+  color: var(--danger);
+  font-weight: 400;
+}

@@ -99,6 +99,7 @@ export default function OrdersAdmin() {
                         {t('ordersAdmin.qty')}: <b>{item.quantity}</b>
                         {item.size ? ` · ${t('ordersAdmin.size')}: ${item.size}` : ''}
                         {item.color ? ` · ${t('ordersAdmin.color')}: ${item.color}` : ''}
+                        {item.customerSize ? <> · <b className="oa-size">{t('size.label')}: {item.customerSize}</b></> : ''}
                         {item.unitPrice != null ? ` · ₪${Number(item.unitPrice).toFixed(2)}` : ''}
                       </div>
                       <div className="oa-item-id">{t('ordersAdmin.productNo')} {item.productId}</div>

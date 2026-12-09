@@ -335,6 +335,13 @@ export const translations = {
       bandText: "Didn't find it here? Send us a photo or link.",
       bandCta: 'Send a request',
     },
+    size: {
+      label: 'Size',
+      placeholder: 'Type your size, e.g. 38, M, 2-3 years',
+      required: 'Please type your size before adding to cart',
+      choose: 'Choose size',
+      added: 'Added to cart',
+    },
     cart: {
       deliveryTitle: 'Delivery address',
       fullName: 'Full name',
@@ -820,6 +827,13 @@ export const translations = {
       bandText: 'לא מצאתם באתר? שלחו לנו תמונה או קישור.',
       bandCta: 'שלחו בקשה',
     },
+    size: {
+      label: 'מידה',
+      placeholder: 'כתבו את המידה שלכם, למשל 38, M, גיל 2-3',
+      required: 'נא לכתוב מידה לפני ההוספה לעגלה',
+      choose: 'בחירת מידה',
+      added: 'נוסף לעגלה',
+    },
     cart: {
       deliveryTitle: 'כתובת למשלוח',
       fullName: 'שם מלא',
@@ -1304,6 +1318,13 @@ export const translations = {
       bandTitle: 'أي منتج تريده - نحضره لك بسعر أرخص! ',
       bandText: 'لم تجده في الموقع؟ أرسل لنا صورة أو رابط.',
       bandCta: 'أرسل طلب',
+    },
+    size: {
+      label: 'المقاس',
+      placeholder: 'اكتب مقاسك، مثلاً 38، M، عمر 2-3',
+      required: 'يرجى كتابة المقاس قبل الإضافة للسلة',
+      choose: 'اختر المقاس',
+      added: 'أضيف للسلة',
     },
     cart: {
       deliveryTitle: 'عنوان التوصيل',
