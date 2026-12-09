@@ -21,16 +21,18 @@ export function CartProvider({ children }) {
     })
   }, [])
 
-  const addToCart = useCallback((product, quantity = 1, size = null, color = null) => {
+  const addToCart = useCallback((product, quantity = 1, size = null, color = null, customerSize = null) => {
     const sizeKey = size != null && size !== '' ? size : null
     const colorKey = color != null && color !== '' ? color : null
+    const typedKey = customerSize != null && String(customerSize).trim() !== '' ? String(customerSize).trim() : null
     persist((prev) => {
       const existing = prev.find(
         (i) =>
           i.id === product.id &&
           i.storeId === product.storeId &&
           (i.size || null) === sizeKey &&
-          (i.color || null) === colorKey
+          (i.color || null) === colorKey &&
+          (i.customerSize || null) === typedKey
       )
       let maxQty = sizeKey && product.sizeStock?.length
         ? (product.sizeStock.find((s) => s.size === sizeKey)?.quantity ?? 0)
@@ -41,23 +43,24 @@ export function CartProvider({ children }) {
       }
       if (existing) {
         return prev.map((i) =>
-          i.id === product.id && i.storeId === product.storeId && (i.size || null) === sizeKey && (i.color || null) === colorKey
+          i === existing
             ? { ...i, quantity: Math.min(i.quantity + quantity, maxQty) }
             : i
         )
       }
       const unit = lineUnitPrice(product, sizeKey)
-      return [...prev, { ...product, price: unit, quantity, size: sizeKey, color: colorKey }]
+      return [...prev, { ...product, price: unit, quantity, size: sizeKey, color: colorKey, customerSize: typedKey }]
     })
   }, [persist])
 
-  const updateQuantity = useCallback((productId, storeId, delta, size = null, color = null) => {
+  const updateQuantity = useCallback((productId, storeId, delta, size = null, color = null, customerSize = null) => {
     const sizeKey = size != null && size !== '' ? size : null
     const colorKey = color != null && color !== '' ? color : null
+    const typedKey = customerSize || null
     persist((prev) =>
       prev
         .map((i) => {
-          if (i.id !== productId || i.storeId !== storeId || (i.size || null) !== sizeKey || (i.color || null) !== colorKey) return i
+          if (i.id !== productId || i.storeId !== storeId || (i.size || null) !== sizeKey || (i.color || null) !== colorKey || (i.customerSize || null) !== typedKey) return i
           const q = i.quantity + delta
           if (q <= 0) return null
           return { ...i, quantity: q }
@@ -66,12 +69,13 @@ export function CartProvider({ children }) {
     )
   }, [persist])
 
-  const removeFromCart = useCallback((productId, storeId, size = null, color = null) => {
+  const removeFromCart = useCallback((productId, storeId, size = null, color = null, customerSize = null) => {
     const sizeKey = size != null && size !== '' ? size : null
     const colorKey = color != null && color !== '' ? color : null
+    const typedKey = customerSize || null
     persist((prev) =>
       prev.filter(
-        (i) => !(i.id === productId && i.storeId === storeId && (i.size || null) === sizeKey && (i.color || null) === colorKey)
+        (i) => !(i.id === productId && i.storeId === storeId && (i.size || null) === sizeKey && (i.color || null) === colorKey && (i.customerSize || null) === typedKey)
       )
     )
   }, [persist])

@@ -10,6 +10,7 @@ import './StorePage.css'
 import { STORE_CATEGORIES, storeDisplayName } from '../utils/categoryDisplay'
 import { sizedImage } from '../utils/image'
 import WishHeart from '../components/WishHeart'
+import { needsCustomerSize } from '../utils/customerSize'
 import { productName } from '../utils/productName'
 
 const SIZE_OPTIONS_BY_CATEGORY = {
@@ -685,6 +686,11 @@ export default function StorePage() {
                   </button>
                 </>
               ) : (
+                needsCustomerSize(store.category, p) ? (
+                  <Link to={`/product/${p.id}?store=${encodeURIComponent(slug)}`} className="btn btn-primary" onClick={handleProductNavigate}>
+                    {t('size.choose')}
+                  </Link>
+                ) : (
                 <button
                   type="button"
                   className="btn btn-primary"
@@ -693,6 +699,7 @@ export default function StorePage() {
                 >
                   {t('storePage.addToCart')}
                 </button>
+                )
               )}
               {isLoggedIn && (
                 <div className="product-manage">

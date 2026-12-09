@@ -151,7 +151,7 @@ export default function Cart() {
       const storeIds = Object.keys(byStore)
       for (const [n, sid] of storeIds.entries()) {
         const storeItems = byStore[sid].items
-        const itemsPayload = storeItems.map((i) => ({ productId: i.id, quantity: i.quantity, size: i.size || undefined, color: i.color || undefined }))
+        const itemsPayload = storeItems.map((i) => ({ productId: i.id, quantity: i.quantity, size: i.size || undefined, color: i.color || undefined, customerSize: i.customerSize || undefined }))
         await createOrder(Number(sid), itemsPayload, n === 0 ? shippingFee : undefined, shipping())
       }
       clearCart()
@@ -173,7 +173,7 @@ export default function Cart() {
       const ids = []
       for (const [n, sid] of storeIds.entries()) {
         const storeItems = byStore[sid].items
-        const itemsPayload = storeItems.map((i) => ({ productId: i.id, quantity: i.quantity, size: i.size || undefined, color: i.color || undefined }))
+        const itemsPayload = storeItems.map((i) => ({ productId: i.id, quantity: i.quantity, size: i.size || undefined, color: i.color || undefined, customerSize: i.customerSize || undefined }))
         const res = await createOrder(Number(sid), itemsPayload, n === 0 ? shippingFee : undefined, shipping())
         ids.push(res.id)
       }
@@ -286,14 +286,14 @@ export default function Cart() {
               {storeItems.map((item) => (
                 <li key={`${item.id}-${item.storeId}-${item.size || ''}-${item.color || ''}`} className="cart-item">
                   <div className="cart-item-info">
-                    <span className="cart-item-name">{productName(item, lang)}{item.size ? ` (${item.size})` : ''}{item.color ? ` · ${item.color}` : ''}</span>
+                    <span className="cart-item-name">{productName(item, lang)}{item.size ? ` (${item.size})` : ''}{item.color ? ` · ${item.color}` : ''}{item.customerSize ? ` · ${t('size.label')}: ${item.customerSize}` : ''}</span>
                     <span className="cart-item-price">₪{Number(item.price).toFixed(2)} × {item.quantity}</span>
                   </div>
                   <div className="cart-item-actions">
-                    <button type="button" onClick={() => updateQuantity(item.id, item.storeId, -1, item.size, item.color)} aria-label="-">−</button>
+                    <button type="button" onClick={() => updateQuantity(item.id, item.storeId, -1, item.size, item.color, item.customerSize)} aria-label="-">−</button>
                     <span>{item.quantity}</span>
-                    <button type="button" onClick={() => updateQuantity(item.id, item.storeId, 1, item.size, item.color)} aria-label="+">+</button>
-                    <button type="button" className="cart-remove" onClick={() => removeFromCart(item.id, item.storeId, item.size, item.color)}>{t('cart.remove')}</button>
+                    <button type="button" onClick={() => updateQuantity(item.id, item.storeId, 1, item.size, item.color, item.customerSize)} aria-label="+">+</button>
+                    <button type="button" className="cart-remove" onClick={() => removeFromCart(item.id, item.storeId, item.size, item.color, item.customerSize)}>{t('cart.remove')}</button>
                   </div>
                 </li>
               ))}

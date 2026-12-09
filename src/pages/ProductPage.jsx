@@ -9,6 +9,7 @@ import { canGoBackInApp } from '../utils/scrollRestoration'
 import { storeDisplayName } from '../utils/categoryDisplay'
 import './ProductPage.css'
 import { sizedImage } from '../utils/image'
+import { needsCustomerSize } from '../utils/customerSize'
 import { productName } from '../utils/productName'
 
 export default function ProductPage() {
@@ -25,6 +26,9 @@ export default function ProductPage() {
   const [error, setError] = useState(null)
   const [selectedColor, setSelectedColor] = useState(null)
   const [selectedSize, setSelectedSize] = useState('')
+  const [typedSize, setTypedSize] = useState('')
+  const [sizeError, setSizeError] = useState(false)
+  const [added, setAdded] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -121,13 +125,21 @@ export default function ProductPage() {
     ? activeVariant.imageUrls
     : (product.imageUrls && product.imageUrls.length > 0 ? product.imageUrls : null)
 
+  const askSize = needsCustomerSize(store.category, product)
   const handleAddToCart = () => {
+    if (askSize && !typedSize.trim()) {
+      setSizeError(true)
+      return
+    }
     addToCart(
       { ...product, storeId: store.id, storeName: store.name, storeCategory: store.category },
       1,
       product.sizeStock?.length > 0 ? selectedSize || null : null,
       hasColorVariants ? (selectedColor || activeVariant?.color) : null,
+      askSize ? typedSize.trim() : null,
     )
+    setAdded(true)
+    window.setTimeout(() => setAdded(false), 1500)
   }
 
   const weightStore = usesWeightPricing(store.category)
@@ -215,6 +227,18 @@ export default function ProductPage() {
               : t('storePage.outOfStock')}
           </p>
         )}
+        {askSize && (
+          <label className={`product-size-input ${sizeError ? 'has-error' : ''}`}>
+            <span>{t('size.label')} *</span>
+            <input
+              value={typedSize}
+              onChange={(e) => { setTypedSize(e.target.value); setSizeError(false) }}
+              maxLength={60}
+              placeholder={t('size.placeholder')}
+            />
+            {sizeError && <small>{t('size.required')}</small>}
+          </label>
+        )}
         <div className="product-page-actions">
           {product.sizeStock?.length > 0 ? (
             <>
@@ -246,7 +270,7 @@ export default function ProductPage() {
               disabled={!isSellable(product) || (hasColorVariants ? ((activeVariant?.quantity ?? 0) <= 0) : (product.stockQuantity <= 0))}
               onClick={handleAddToCart}
             >
-              {t('storePage.addToCart')}
+              {added ? `✓ ${t('size.added')}` : t('storePage.addToCart')}
             </button>
           )}
         </div>
