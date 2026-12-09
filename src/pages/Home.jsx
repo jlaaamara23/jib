@@ -193,6 +193,12 @@ export default function Home() {
           <span className="shop-section-count">{t('storePage.productCount').replace('{n}', feed.length)}</span>
         </div>
         {feed.length > 0 ? productGrid : <p className="empty">{t('shop.noResults')}</p>}
+      <Link to="/request" className="find-band">
+        <span className="find-band-icon" aria-hidden="true">🔎</span>
+        <span className="find-band-text"><b>{t('request.bandTitle')}</b>{t('request.bandText')}</span>
+        <span className="find-band-btn">{t('request.bandCta')}</span>
+      </Link>
+
       </div>
     )
   }
@@ -200,6 +206,12 @@ export default function Home() {
   return (
     <div className="home">
       <HeroCarousel slides={slides} />
+
+      <Link to="/request" className="find-band">
+        <span className="find-band-icon" aria-hidden="true">🔎</span>
+        <span className="find-band-text"><b>{t('request.bandTitle')}</b>{t('request.bandText')}</span>
+        <span className="find-band-btn">{t('request.bandCta')}</span>
+      </Link>
 
       {leafCircles.length > 0 && (
         <section className="shop-circles" aria-label={t('home.shopByCategory')}>
