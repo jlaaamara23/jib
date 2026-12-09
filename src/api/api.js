@@ -218,6 +218,17 @@ export async function resetPassword(token, password) {
   return data;
 }
 
+export async function sendProductRequest({ name, phone, description, link }) {
+  const res = await fetch(`${API_BASE}/product-requests`, {
+    method: 'POST',
+    headers: headers(false),
+    body: JSON.stringify({ name, phone, description, link: link || undefined }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Failed to send');
+  return data;
+}
+
 export async function createStore(name, category, iconUrl = '') {
   const body = { name, category };
   if (iconUrl && iconUrl.trim()) body.iconUrl = iconUrl.trim();

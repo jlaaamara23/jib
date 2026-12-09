@@ -613,3 +613,37 @@
     background: #fff;
   }
 }
+
+/* ----- "Any product, cheaper" band ----- */
+.find-band {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0;
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--gold), #f6dc95);
+  color: var(--navy);
+  box-shadow: 0 6px 22px rgba(233, 196, 106, 0.45);
+  text-decoration: none;
+}
+
+.find-band:hover { text-decoration: none; color: var(--navy); filter: brightness(1.03); }
+.find-band-icon { font-size: 2rem; line-height: 1; }
+.find-band-text { flex: 1; font-size: 1.05rem; line-height: 1.4; }
+.find-band-text b { display: block; font-family: var(--font-head); font-size: 1.35rem; font-weight: 800; }
+
+.find-band-btn {
+  flex-shrink: 0;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .find-band { flex-wrap: wrap; padding: 1rem; gap: 0.6rem; }
+  .find-band-text b { font-size: 1.15rem; }
+  .find-band-btn { width: 100%; text-align: center; }
+}
