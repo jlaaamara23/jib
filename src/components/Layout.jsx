@@ -64,7 +64,6 @@ export default function Layout() {
 
   return (
     <div className="layout">
-      <div className="promo-bar">{t('shop.promoBar')}</div>
       <header className="header">
         <div className="header-top">
           <Link to="/" className="logo" onClick={closeMenu}>{t('nav.appName')}</Link>
