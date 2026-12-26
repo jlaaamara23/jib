@@ -5,16 +5,6 @@
   overflow-x: hidden;
 }
 
-/* ----- Promo bar ----- */
-.promo-bar {
-  background: var(--navy-deep);
-  color: var(--gold);
-  text-align: center;
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 0.45rem 1rem;
-}
-
 /* ----- Header: logo, search, icons ----- */
 .header {
   position: sticky;
