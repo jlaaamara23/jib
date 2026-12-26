@@ -5,7 +5,9 @@ import { sizedImage } from '../utils/image'
 import './OrdersAdmin.css'
 
 // The team's order board: every order with photos, delivery details and its handling status.
-const STEPS = ['NEW', 'PACKED', 'SHIPPED', 'DELIVERED']
+const STEPS = ['NEW', 'APPROVED', 'PACKED', 'SHIPPED', 'DELIVERED', 'REJECTED']
+// After approval; a NEW order only offers approve / cannot supply.
+const AFTER_APPROVAL = ['APPROVED', 'PACKED', 'SHIPPED', 'DELIVERED']
 
 // Israeli numbers like 050-1234567 become 972501234567 for a wa.me link.
 const whatsappNumber = (phone) => {
@@ -37,6 +39,8 @@ export default function OrdersAdmin() {
   }, [])
 
   const setStatus = async (order, fulfillment) => {
+    // Rejecting cancels the order and emails the customer, so ask first.
+    if (fulfillment === 'REJECTED' && !window.confirm(t('ordersAdmin.rejectConfirm').replace('{id}', order.id))) return
     setSaving(order.id)
     try {
       await updateOrderFulfillment(order.id, fulfillment)
@@ -114,11 +118,20 @@ export default function OrdersAdmin() {
                   <span className="oa-paid">{o.status === 'PAID' ? t('ordersAdmin.paid') : t('ordersAdmin.notPaid')}</span>
                 </div>
                 <div className="oa-steps">
-                  {STEPS.map((s) => (
+                  {step === 'NEW' ? (
+                    <button type="button" className="oa-approve" disabled={saving === o.id} onClick={() => setStatus(o, 'APPROVED')}>
+                      ✓ {t('ordersAdmin.approve')}
+                    </button>
+                  ) : AFTER_APPROVAL.map((s) => (
                     <button key={s} type="button" className={step === s ? 'active' : ''} disabled={saving === o.id || step === s} onClick={() => setStatus(o, s)}>
                       {t(`ordersAdmin.status.${s}`)}
                     </button>
                   ))}
+                  {(step === 'NEW' || step === 'APPROVED') && (
+                    <button type="button" className="oa-reject" disabled={saving === o.id} onClick={() => setStatus(o, 'REJECTED')}>
+                      ✕ {t('ordersAdmin.reject')}
+                    </button>
+                  )}
                 </div>
               </div>
             </li>
