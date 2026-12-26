@@ -55,7 +55,7 @@ export default function MyOrders() {
             <li key={o.id} className="order-card">
               <div className="order-header">
                 <span className="order-id">{t('myOrders.orderId')}{o.id}</span>
-                <span className="order-status">{o.status}</span>
+                <span className="order-status">{t(`ordersAdmin.status.${o.fulfillment || 'NEW'}`)}</span>
               </div>
               {isAdmin && (
                 <>
@@ -66,7 +66,7 @@ export default function MyOrders() {
                   {o.createdAt && <p className="order-store">Created: {new Date(o.createdAt).toLocaleString()}</p>}
                 </>
               )}
-              <p className="order-store">{t('myOrders.storeId')}: {o.storeId}</p>
+              {(o.fulfillment || 'NEW') === 'NEW' && <p className="order-store">{t('myOrders.waitingNote')}</p>}
               <p className="order-total">{t('myOrders.total')}: ₪{Number(o.totalPrice).toFixed(2)}</p>
               {isAdmin && Array.isArray(o.items) && o.items.length > 0 && (
                 <div className="order-items">

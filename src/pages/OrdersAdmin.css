@@ -198,3 +198,21 @@
   color: #b45309;
   font-size: 1rem;
 }
+
+/* Approval step */
+.oa-card.oa-approved { border-inline-start-color: #0d9488; }
+.oa-card.oa-rejected { border-inline-start-color: #9ca3af; opacity: 0.75; }
+.oa-badge-approved { background: #ccfbf1; color: #115e59; }
+.oa-badge-rejected { background: #e5e7eb; color: #374151; }
+
+.oa-steps .oa-approve {
+  background: #15803d;
+  border-color: #15803d;
+  color: #fff;
+  font-weight: 700;
+}
+
+.oa-steps .oa-reject {
+  border-color: var(--danger);
+  color: var(--danger);
+}
