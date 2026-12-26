@@ -9,7 +9,9 @@ import { Elements, CardElement, useStripe, useElements } from '@stripe/react-str
 import './Cart.css'
 import { productName } from '../utils/productName'
 
-const stripePk = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || ''
+// A real publishable key only: the example value from .env.example must not switch card payment on.
+const stripeKey = (import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || '').trim()
+const stripePk = /^pk_(live|test)_[A-Za-z0-9]{20,}$/.test(stripeKey) ? stripeKey : ''
 const stripePromise = stripePk ? loadStripe(stripePk) : null
 
 function CheckoutForm({ clientSecret, orderIds, totalPrice, onSuccess, onError, t }) {
@@ -320,19 +322,27 @@ export default function Cart() {
             ))}
           </p>
         )}
-        <h3 className="cart-step-title">2. {t('cart.payWithCard')}</h3>
-        {!stripePk ? (
-          <div className="cart-payment-info">
-            <p>{t('cart.paymentNotConfigured')}</p>
-            <p className="cart-payment-info-sub">{t('cart.paymentNotConfiguredSub')}</p>
-          </div>
-        ) : null}
-        <button type="button" className="btn btn-primary" onClick={handleProceedToPayment} disabled={loading || !stripePk || !canCheckout || !hasValidPhone || !hasAddress}>
-          {loading ? t('cart.preparing') : stripePk ? t('cart.proceedToPayment') : t('cart.proceedToPayment')}
-        </button>
-        <button type="button" className="btn btn-secondary" onClick={placeOrdersOnly} disabled={loading || !canCheckout || !hasValidPhone}>
-          {loading ? t('cart.placing') : t('cart.placeOrderNoPayment')}
-        </button>
+        <h3 className="cart-step-title">2. {t('cart.paymentTitle')}</h3>
+        {stripePk ? (
+          <>
+            <button type="button" className="btn btn-primary" onClick={handleProceedToPayment} disabled={loading || !canCheckout || !hasValidPhone || !hasAddress}>
+              {loading ? t('cart.preparing') : t('cart.proceedToPayment')}
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={placeOrdersOnly} disabled={loading || !canCheckout || !hasValidPhone || !hasAddress}>
+              {loading ? t('cart.placing') : t('cart.placeOrderNoPayment')}
+            </button>
+          </>
+        ) : (
+          <>
+            <button type="button" className="btn btn-primary" onClick={placeOrdersOnly} disabled={loading || !canCheckout || !hasValidPhone || !hasAddress}>
+              {loading ? t('cart.placing') : t('cart.placeOrder')}
+            </button>
+            <p className="cart-payment-note">{t('cart.payLaterNote')}</p>
+            <button type="button" className="btn btn-secondary cart-card-soon" disabled>
+              💳 {t('cart.cardPayment')} <span>{t('shop.soon')}</span>
+            </button>
+          </>
+        )}
       </div>
     </div>
   )
